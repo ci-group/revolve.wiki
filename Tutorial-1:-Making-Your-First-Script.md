@@ -23,7 +23,7 @@ Presuming you are writing within Revolve project
 
 4. Create Python virtual environment:
     ```bash
-    virtualenv .venv
+    virtualenv --python python3 .venv
     source .venv/bin/activate
     (.venv) pip install -r requirements.txt
     ```
