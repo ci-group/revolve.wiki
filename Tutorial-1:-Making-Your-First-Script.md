@@ -162,7 +162,7 @@ import time
 from pyrevolve import parser
 from pyrevolve.custom_logging.logger import logger
 from pyrevolve.gazebo.manage import WorldManager as World
-from util.supervisor.supervisor_multi import DynamicSimSupervisor
+from pyrevolve.util.supervisor.supervisor_multi import DynamicSimSupervisor
 
 
 async def run():
