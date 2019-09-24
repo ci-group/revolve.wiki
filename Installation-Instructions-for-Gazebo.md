@@ -49,6 +49,7 @@ Here we explain the installation instructions for Ubuntu and Mac OS X.
     [Msg] Connected to gazebo master @ http://127.0.0.1:11345
     [Msg] Publicized address: 192.168.1.72
     ```
+    When an [Err] Error in REST message appears, update the server url in the `~/.ignition/fuel/config.yaml` file from "https://api.ignitionfuel.org" to "https://api.ignitionrobotics.org"
   * Second, if `gzserver` works as expected you can run `gazebo`:
     ```bash
     gazebo
@@ -126,6 +127,7 @@ In a clean Mac OS X installation you can install pre-compiled versions of all de
     [Msg] Connected to gazebo master @ http://127.0.0.1:11345
     [Msg] Publicized address: 192.168.1.72
     ```
+    When an [Err] Error in REST message appears, update the server url in the `~/.ignition/fuel/config.yaml` file from "https://api.ignitionfuel.org" to "https://api.ignitionrobotics.org"
   * Second, if `gzserver` works as expected you can run `gazebo`:
     ```bash
     gazebo
