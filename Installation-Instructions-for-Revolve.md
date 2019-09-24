@@ -35,6 +35,7 @@ If you installed all the necessary prerequisites described in [[Installation Ins
                          libcairo2-dev
     #TODO boost-python3-devel
     ```
+    Depending on your Ubuntu version some packages may be unable to locate. This may or may not be a problem, just keep track of these package names.
 
 1. Go to the next step to install [Revolve][install-revolve]
 
@@ -97,6 +98,7 @@ For pkg-config to find libffi you may need to set:
     ```bash
     git clone https://github.com/ci-group/revolve.git --recursive
     ```
+    **Note** Missing libraries or packages in later steps can indicate that something went wrong here! Make sure you cloned recursively.
 
 2. Build the C++ part of the project:
     ```bash
@@ -106,6 +108,7 @@ For pkg-config to find libffi you may need to set:
     cmake .. -DCMAKE_BUILD_TYPE="Release"
     make -j4
     ```
+    **Note**: pkg-config errors during `cmake` can be caused by a wrong search path for the required `*.pc` file(s). To check the default search path use the following command: `pkg-config --variable pc_path pkg-config`. To change the current search path use: `export PKG_CONFIG_PATH=<directory_of_*.pc_file(s)>`
 
 3. Create a Python virtual environment:
     ```bash
