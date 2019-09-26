@@ -74,6 +74,8 @@ Presuming you are writing within Revolve project
     import asyncio
     import os
     import sys
+    from pyrevolve.util.supervisor.supervisor_multi import DynamicSimSupervisor
+    from pyrevolve import parser
     
     here = os.path.dirname(os.path.abspath(__file__))
     rvpath = os.path.abspath(os.path.join(here, '..', 'revolve'))
@@ -83,7 +85,20 @@ Presuming you are writing within Revolve project
     
     
     async def run():
-    
+        # Start Simulator
+        settings = parser.parse_args()
+        if settings.simulator_cmd != 'debug':
+            simulator_supervisor = DynamicSimSupervisor(
+                world_file=settings.world,
+                simulator_cmd=settings.simulator_cmd,
+                simulator_args=["--verbose"],
+                plugins_dir_path=os.path.join('.', 'build', 'lib'),
+                models_dir_path=os.path.join('.', 'models'),
+                simulator_name='gazebo'
+            )
+            await simulator_supervisor.launch_simulator(port=settings.port_start)
+            await asyncio.sleep(0.1)
+
         world = await World.create()
         if world:
             print("Connected to the simulator world.")
