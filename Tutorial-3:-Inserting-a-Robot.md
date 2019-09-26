@@ -8,73 +8,73 @@ Here we will learn how the process of adding a robot into a Gazebo world works.
     ```
 3. Open the file with a text editor, add this piece of code to the script and save it
     ```python
-    #!/usr/bin/env python3
-    import os
-    import sys
     import asyncio
-
-    # Add `..` folder in search path
-    current_dir = os.path.dirname(os.path.abspath(__file__))
-    newpath = os.path.join(current_dir, '..', '..')
-    sys.path.append(newpath)
+    import logging
+    import sys
+    import os
     
-    from pygazebo.pygazebo import DisconnectError
-
-    from pyrevolve import revolve_bot
     from pyrevolve import parser
-    from pyrevolve.SDF.math import Vector3
+    from pyrevolve.custom_logging import logger
+    
     from pyrevolve.tol.manage import World
-
-
+    from pyrevolve.util.supervisor.supervisor_multi import DynamicSimSupervisor
+    
+    from pyrevolve.revolve_bot import RevolveBot
+    from pyrevolve.evolution import fitness
+    from pyrevolve.SDF.math import Vector3
+    
     async def run():
         """
-        The main coroutine, which is started below.
+        The main coroutine, which is started below
         """
+        log = logger.create_logger('experiment', handlers=[
+            logging.StreamHandler(sys.stdout),
+        ])
+    
+        # Set debug level to DEBUG
+        log.setLevel(logging.DEBUG)
+
         # Parse command line / file input arguments
         settings = parser.parse_args()
-
-        # Load a robot from yaml
-        robot = revolve_bot.RevolveBot()
-        robot.load_file("experiments/examples/yaml/spider.yaml")
+        
+        # Start Simulator
+        if settings.simulator_cmd != 'debug':
+                simulator_supervisor = DynamicSimSupervisor(
+                world_file=settings.world,
+                simulator_cmd=settings.simulator_cmd,
+                simulator_args=["--verbose"],
+                plugins_dir_path=os.path.join('.', 'build', 'lib'),
+                models_dir_path=os.path.join('.', 'models'),
+                simulator_name='gazebo'
+            )
+            await simulator_supervisor.launch_simulator(port=settings.port_start)
+            await asyncio.sleep(0.1)
 
         # Connect to the simulator and pause
-        world = await World.create(settings)
-        await world.pause(True)
+        connection = await World.create(settings, world_address=('127.0.0.1', settings.port_start))
+        await asyncio.sleep(1)
+    
+        # initialization finished
 
-        # Insert the robot in the simulator
-        insert_future = await world.insert_robot(robot, Vector3(0, 0, 0.05))
-        robot_manager = await insert_future
+        # load robot file
+        robot = RevolveBot(_id=settings.test_robot)
+        robot.load_file("experiments/examples/yaml/spider.yaml", conf_type='yaml')
+        robot.save_file(f'{"experiments/examples/yaml/spider.yaml"}.sdf', conf_type='sdf')
 
-        # Resume simulation
-        await world.pause(False)
+        await connection.pause(True)
+        # insert robot into the simulator
+        robot_manager = await connection.insert_robot(robot, Vector3(0, 0, 0.25), life_timeout=None)
+        await asyncio.sleep(1.0)
 
-        # Start a run loop to do some stuff
+        # Start the main life loop
         while True:
             # Print robot fitness every second
-            print("Robot fitness is {fitness}".format(
-                fitness=robot_manager.fitness()))
+            status = 'dead' if robot_manager.dead else 'alive'
+            print(f"Robot fitness ({status}) is \n"
+                  f" OLD:     {fitness.online_old_revolve(robot_manager)}\n"
+                  f" DISPLAC: {fitness.displacement(robot_manager, robot)}\n"
+                  f" DIS_VEL: {fitness.displacement_velocity(robot_manager, robot)}")
             await asyncio.sleep(1.0)
-
-
-    def main():
-        def handler(loop, context):
-            exc = context['exception']
-            if isinstance(exc, DisconnectError) \
-                    or isinstance(exc, ConnectionResetError):
-                print("Got disconnect / connection reset - shutting down.")
-                sys.exit(0)
-            raise context['exception']
-
-        try:
-            loop = asyncio.get_event_loop()
-            loop.set_exception_handler(handler)
-            loop.run_until_complete(run())
-        except KeyboardInterrupt:
-            print("Got CtrlC, shutting down.")
-
-
-    if __name__ == '__main__':
-        main()
     ```
 
 **NOTE**: When the virtual environment is activated, you will see `(.venv)` designation appearing on the active line within your terminal window.
