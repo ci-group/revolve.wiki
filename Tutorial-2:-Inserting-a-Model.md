@@ -153,6 +153,11 @@ However, it can be a tedious and erroneous task to write this SDF models manuall
 That is why Revolve can define this elements for you.
 In the next step we will see how to do that in Python.
 
+
+***
+
+
+## TUTORIAL BROKEN FROM HERE ON
 ## Step 2: Inserting a model programatically
 
 To create SDF models, Revolve has `sdfbuilder` submodule.
