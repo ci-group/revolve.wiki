@@ -1,702 +1,186 @@
 Here we will learn how the process of adding a robot into a Gazebo world works.
 
 ## Step 1: Writing the script
-1. Withing the project root create an empty file `start.py`.
-2. Open the file with a text editor.
-3. Add this piece of a code to the script and save it:
-    ```python
-    import os
-    import sys
-
-    here = os.path.dirname(os.path.abspath(__file__))
-    rvpath = os.path.abspath(os.path.join(here, '..', 'revolve'))
-    sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-
-    from revolve.util import Supervisor
-
-    if __name__ == "__main__":
-        supervisor = Supervisor(
-                manager_cmd=os.path.join(here, "tutorial4.py"),
-                world_file="worlds/gait-learning.world",
-                gazebo_cmd="gazebo",
-                gazebo_args=["--verbose"],
-                plugins_dir_path=os.path.join(rvpath, 'build', 'lib'),
-                models_dir_path=os.path.join(rvpath, 'models')
-        )
-
-        ret = supervisor.launch()
-        sys.exit(ret)
-    ```
-    You noticed it is the same script as before except for one line!?
-    We changed the name of Manager script to make it clear.
-    All of the future experiments can be done with a separate Manager script where you define a behaviour of the experimental process.
-    OK, let's make the Manager script now!
-
-4. Withing the project root create an empty file `tutorial4.py`.
-5. Make sure it is executable:
+1. Withing the project root create an empty file `tutorial4.py`.
+2. Make sure it is executable:
     ```bash
     sudo chmod +x tutorial4.py
     ```
-6. Open the file with a text editor, add this piece of a code to the script and save it
+3. Open the file with a text editor, add this piece of a code to the script and save it
 ```python
-#!/usr/bin/env python2
 """
-Online evolution experiment. Initially we try to answer the following questions:
-
-- How do complexity and size evolve?
-- How does this depend on `X` (variable to be determined)
-- How can we make the system stable? Depending on # of babies,
-  initial / max population size, age of death.
+Online evolution experiment. This experiment is just a test script:
+- Using default settings
+- Evolving 10 generations
+- With a population size of 20 robots
+- Constructing 10 new robots after every gen.
 """
-import csv
-import logging
-import sys
-import math
-import random
-import time
+#!/usr/bin/env python3
+import asyncio
 
-import numpy as np
+from pyrevolve import parser
+from pyrevolve.custom_logging.logger import logger
 
-from sdfbuilder import Pose
-from sdfbuilder.math import Vector3
+from pyrevolve.evolution import fitness
+from pyrevolve.evolution.selection import multiple_selection, tournament_selection
+from pyrevolve.evolution.population import Population, PopulationConfig
+from pyrevolve.evolution.pop_management.steady_state import steady_state_population_management
 
-import os
-import shutil
-import trollius
-from trollius import From, Return
-from revolve.util import multi_future, wait_for, Time
+from pyrevolve.experiment_management import ExperimentManagement
 
-# ToL imports may require the system path
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from pyrevolve.genotype.plasticoding.crossover.crossover import CrossoverConfig
+from pyrevolve.genotype.plasticoding.crossover.standard_crossover import standard_crossover
+from pyrevolve.genotype.plasticoding.initialization import random_initialization
+from pyrevolve.genotype.plasticoding.mutation.mutation import MutationConfig
+from pyrevolve.genotype.plasticoding.mutation.standard_mutation import standard_mutation
+from pyrevolve.genotype.plasticoding.plasticoding import PlasticodingConfig
 
-from revolve.tol.manage.robot import Robot
-from revolve.tol.config import parser
-from revolve.tol.manage import World
-from revolve.tol.logging import logger, output_console
-
-# Output to console and enable debug logging
-output_console()
-logger.setLevel(logging.DEBUG)
-
-# Environment parameters
-parser.add_argument(
-    '--world-diameter',
-    default=50, type=float,
-    help="The diameter of the environment in meters."
-)
-
-parser.add_argument(
-    '--num-wall-segments',
-    default=12, type=int,
-    help="The number of segments the arena wall will consist off."
-)
-
-parser.add_argument(
-    '--birth-clinic-diameter',
-    default=4.0, type=float,
-    help="The diameter of the birth clinic in meters."
-)
-
-parser.add_argument(
-    '--drop-height',
-    default=0.25, type=float,
-    help="The height from which robots are dropped into the world."
-)
-
-parser.add_argument(
-    '--min-drop-distance',
-    default=0.25, type=float,
-    help="Minimum distance in meters to the other robots when being dropped "
-         "into the world. This cannot always be guaranteed, so a number of "
-         "attempts is made."
-)
-
-# General population parameters
-parser.add_argument(
-    '--population-size',
-    default=15, type=int,
-    help="The approximate size of the maintained population."
-)
-
-parser.add_argument(
-    '--population-limit',
-    default=30, type=int,
-    help="The maximum size of the population. If this number is hit without "
-         "sufficient robots to kill, a fixed fraction is killed instead of"
-         " a mean-based fraction."
-)
-
-# Mating parameters
-parser.add_argument(
-    '--mating-distance-threshold',
-    default=50.0, type=float,
-    help="The mating distance threshold in meters."
-)
-
-parser.add_argument(
-    '--mating-fitness-threshold',
-    default=0.5, type=float,
-    help="The maximum fractional fitness difference between two robots that "
-         "will allow a mate. E.g. for a fraction of 0.5, two robots will not "
-         "mate if one is 50%% less fit than the other."
-)
-
-# Experiment parameters
-parser.add_argument(
-    '--num-repetitions',
-    default=30, type=int,
-    help="The number of times to repeat the experiment."
-)
-
-# Experiment parameters
-parser.add_argument(
-    '--current-run',
-    default=0, type=int,
-    help="Run to start from."
-)
-
-parser.add_argument(
-    '--robot-id-base',
-    default=0, type=int,
-    help="Robot ID to start from."
-)
-
-parser.add_argument(
-    '--birth-limit',
-    default=15 * 200, type=int,
-    help="The number of evaluated births after which to stop the experiment."
-)
-
-parser.add_argument(
-    '--kill-fraction',
-    default=0.7, type=int,
-    help="Kill all robots that have a fitness below this fraction of the mean."
-)
+from pyrevolve.util.supervisor.analyzer_queue import AnalyzerQueue
+from pyrevolve.util.supervisor.simulator_queue import SimulatorQueue
 
 
-class OnlineEvoManager(World):
+
+async def run():
     """
-    World manager extended with capabilities for online evolution.
+    The main coroutine, which is started below.
     """
+#################################### SETTING UP THE EXPERIMENT #####################################
+    # Define experiment paramameters
+    num_generations = 10
+    population_size = 20
+    offspring_size = 10
 
-    def __init__(self, conf, _private):
-        """
+    # Define the maximum number of structural modules per robot
+    genotype_conf = PlasticodingConfig(
+        max_structural_modules=100,
+    )
+    # Define the mutation probability
+    mutation_conf = MutationConfig(
+        mutation_prob=0.8,
+        genotype_conf=genotype_conf,
+    )
+    # Define the Crossover probability
+    crossover_conf = CrossoverConfig(
+        crossover_prob=0.8,
+    )
 
-        :param conf:
-        :param _private:
-        :return:
-        """
-        super(OnlineEvoManager, self).__init__(conf, _private)
+    # Parse command line / file input arguments
+    settings = parser.parse_args()
+    experiment_management = ExperimentManagement(settings)
+    do_recovery = settings.recovery_enabled and not experiment_management.experiment_is_new()
 
-        # Output files
-        csvs = {
-            'fitness': [
-                'run', 't_sim', 'births',
-                'robot_id', 'age', 'displacement',
-                'vel', 'dvel', 'fitness'
-            ],
-            'summary': [
-                'run', 'world_age', 'robot_count',
-                'part_count', 'births', 'deaths'
-            ],
-            'deaths': [
-                'run', 'world_age', 'robot_id',
-                'x', 'y', 'z'
-            ]
-        }
-        self.csv_files = {
-            k: {
-                'filename': None,
-                'file': None,
-                'csv': None,
-                'header': csvs[k]
-            } for k in csvs
-        }
+    # Print experiment information
+    logger.info('Activated run '+settings.run+' of experiment '+settings.experiment_name)
 
-        self._running = False
-        data = self.do_restore
-        if self.do_restore:
-            self.current_run = data['current_run']
-            self.births = data['births']
-            self.deaths = data['deaths']
-        else:
-            self.robot_id = conf.robot_id_base
-            self.current_run = conf.current_run
-            self.births = 0
-            self.deaths = 0
+    # Loading the generation count of a previous experiment (after a crash),
+    #   or initialize the generation count for a new experiment
+    if do_recovery:
+        gen_num, has_offspring, next_robot_id = experiment_management.read_recovery_state(population_size, offspring_size)
 
-        if self.output_directory:
-            for k in self.csv_files:
-                fname = os.path.join(self.output_directory, k+'.csv')
-                self.csv_files[k]['filename'] = fname
-                if self.do_restore:
-                    shutil.copy(fname + '.snapshot', fname)
-                    f = open(fname, 'ab', buffering=1)
-                else:
-                    f = open(fname, 'wb', buffering=1)
-
-                self.csv_files[k]['file'] = f
-                self.csv_files[k]['csv'] = csv.writer(f, delimiter=',')
-
-                if not self.do_restore:
-                    self.csv_files[k]['csv'].writerow(
-                            self.csv_files[k]['header'])
-
-    @classmethod
-    @trollius.coroutine
-    def create(cls, conf):
-        """
-        Coroutine to instantiate a Revolve.Angle WorldManager
-        :param conf:
-        :return:
-        """
-        self = cls(_private=cls._PRIVATE, conf=conf)
-        yield From(self._init())
-        raise Return(self)
-
-    @trollius.coroutine
-    def teardown(self):
-        """
-
-        :return:
-        """
-        yield From(super(OnlineEvoManager, self).teardown())
-
-        for k in self.csv_files:
-            if self.csv_files[k]['file']:
-                self.csv_files[k]['file'].close()
-
-    @trollius.coroutine
-    def get_snapshot_data(self):
-        """
-        :return:
-        """
-        data = yield From(super(OnlineEvoManager, self).get_snapshot_data())
-        data['current_run'] = self.current_run
-
-        data.update({
-            'current_run': self.current_run,
-            'births': self.births,
-            'deaths': self.deaths,
-            'running': self._running
-        })
-        raise Return(data)
-
-    @trollius.coroutine
-    def create_snapshot(self):
-        """
-        Copy the fitness file in the snapshot
-        :return:
-        """
-        ret = yield From(super(OnlineEvoManager, self).create_snapshot())
-        if not ret:
-            raise Return(ret)
-
-        for k in self.csv_files:
-            entry = self.csv_files[k]
-            if entry['file']:
-                entry['file'].flush()
-                shutil.copy(entry['filename'], entry['filename'] + '.snapshot')
-
-    @trollius.coroutine
-    def build_arena(self):
-        """
-        Initializes the arena by building square arena wall blocks.
-        :return: Future that resolves when arena building is done.
-        """
-        logger.debug("Building the arena...")
-        n = self.conf.num_wall_segments
-
-        futs = []
-        r = self.conf.world_diameter * 0.5
-        fraction = 2 * math.pi / n
-        points = [
-            Vector3(r * math.cos(i * fraction),
-                    r * math.sin(i * fraction),
-                    0) for i in range(n)
-        ]
-        fut = yield From(self.build_walls(points))
-        futs.append(fut)
-        raise Return(multi_future(futs))
-
-    def select_parent(self, parents):
-        """
-
-        :return:
-        """
-        return sorted(random.sample(parents, self.conf.tournament_size),
-                      key=lambda r: r.fitness())[-1]
-
-    def select_parents(self):
-        """
-        Returns a list of robots that have at least one potential mate.
-
-        :return:
-        """
-        parents = self.evaluated_robots()
-        p1 = self.select_parent(parents=parents)
-        p2 = self.select_parent(
-                parents=list(parent for parent in parents if parent != p1)
-        )
-        return p1, p2
-
-    @trollius.coroutine
-    def birth(self, tree, bbox, parents):
-        """
-        Birth process, picks a robot position and inserts
-        the robot into the world.
-
-        Robots are currently placed at a random position within the circular
-        birth clinic. In this process, 5 attempts are made to place the robot
-        at the minimum drop distance from other robots. If this fails however
-        the last generated position is used anyway.
-        :param tree:
-        :param bbox:
-        :param parents:
-        :return:
-        """
-        # Pick a random radius and angle within the birth clinic
-        pos = Vector3()
-        pos.z = -bbox.min.z + self.conf.drop_height
-        done = False
-        min_drop = self.conf.min_drop_distance
-
-        for i in range(5):
-            angle = random.random() * 2 * math.pi
-            radius = self.conf.birth_clinic_diameter * 0.5 * random.random()
-            pos.x = radius * math.cos(angle)
-            pos.y = radius * math.sin(angle)
-
-            done = True
-            for robot in self.robots.values():
-                if robot.distance_to(pos, planar=True) < min_drop:
-                    done = False
-                    break
-
-            if done:
-                break
-
-        if not done:
-            logger.warning("Warning: could not satisfy minimum drop distance.")
-
-        # Note that we register the reproduction only if
-        # the child is actually born, i.e. there were enough parts
-        # left in the world to satisfy the request.
-        if parents:
-            ra, rb = parents
-            ra.did_mate_with(rb)
-            rb.did_mate_with(ra)
-
-        self.births += 1
-        fut = yield From(self.insert_robot(
-                tree=tree,
-                pose=Pose(position=pos),
-                parents=parents)
-        )
-
-        yield From(trollius.sleep(0.1))
-        raise Return(fut)
-        # raise Return()
-
-    @trollius.coroutine
-    def kill_robots(self):
-        """
-        Kills selected robots.
-        :return:
-        """
-        robots = self.evaluated_robots()
-        fitness = [r.fitness() for r in robots]
-        avg = np.mean(fitness)
-        cutoff = self.conf.kill_fraction * avg
-        to_kill = [r for r in robots if r.fitness() < cutoff]
-
-        if not to_kill and len(robots) == self.conf.population_limit:
-            # Just kill the desired fraction
-            n_kill = int(round(self.conf.kill_fraction *
-                               self.conf.population_limit))
-            to_kill = sorted(robots, key=lambda r: r.fitness())[:n_kill]
-
-        # Never kill more than the required number of robots
-        # for two completely different random tournaments (two is a
-        # rather arbitrary number).
-        max_kill = max(0, len(robots) - 2 * self.conf.tournament_size)
-        to_kill = to_kill[:max_kill]
-
-        futs = []
-        write_deaths = self.csv_files['deaths']['csv']
-
-        for robot in to_kill:
-            print("Killing robot ID %d" % robot.robot.id)
-            self.deaths += 1
-            fut = yield From(self.delete_robot(robot))
-            futs.append(fut)
-
-            if write_deaths:
-                write_deaths.writerow(
-                        (self.current_run, self.age(),
-                         robot.robot.id, robot.last_position.x,
-                         robot.last_position.y, robot.last_position.z)
-                )
-
-        print("Killed {} robots".format(len(futs)))
-        raise Return(futs)
-
-    @trollius.coroutine
-    def produce_individual(self):
-        """
-
-        :return:
-        """
-        p1, p2 = self.select_parents()
-
-        for j in xrange(self.conf.max_mating_attempts):
-            pair = yield From(self.attempt_mate(p1, p2))
-            if pair:
-                raise Return((pair[0], pair[1], (p1, p2)))
-
-        raise Return(False)
-
-    def create_robot_manager(
-            self,
-            robot_name,
-            tree,
-            robot,
-            position,
-            t_time,
-            battery_level,
-            parents
-    ):
-        """
-        Overriding with robot manager with more capabilities.
-        :param robot_name:
-        :param tree:
-        :param robot:
-        :param position:
-        :param time:
-        :param battery_level:
-        :param parents:
-        :return:
-        """
-        return Robot(
-                conf=self.conf,
-                name=robot_name,
-                tree=tree,
-                robot=robot,
-                position=position,
-                time=t_time,
-                battery_level=0.0,
-                parents=parents
-        )
-
-    def evaluated_robots(self):
-        """
-        :return:
-        """
-        return [robot for robot in self.robots.values() if robot.is_evaluated()]
-
-    def total_fitness(self):
-        """
-        Returns the sum of the fitness of all robots in the system.
-        :return:
-        """
-        return reduce(lambda a, b: a + b.fitness(), self.robots.values(), 0.0)
-
-    def total_size(self):
-        """
-        Returns the total size of all robots in the system.
-        :return:
-        """
-        return reduce(lambda a, b: a + b.size, self.robots.values(), 0.0)
-
-    def log_fitness(self):
-        """
-        :return:
-        """
-        f = self.csv_files['fitness']['csv']
-        if not f:
+        if gen_num == num_generations-1:
+            logger.info('Experiment is already complete.')
             return
+    else:
+        gen_num = 0
+        next_robot_id = 1
 
-        t = float(self.age())
-        n = self.current_run
-        for robot in self.robots.values():
-            ds, dt = robot.displacement()
-            f.writerow([n, t, self.births, robot.robot.id,
-                        robot.age(), ds.norm(), robot.velocity(),
-                        robot.displacement_velocity(), robot.fitness()])
+    # Insert the population parameters PopulationConfig:
+    #   Creates a PopulationConfig object that sets the particular configuration for the population
+    #
+    #         :param population_size: size of the population
+    #         :param genotype_constructor: class of the genotype used
+    #         :param genotype_conf: configuration for genotype constructor
+    #         :param fitness_function: function that takes in a `RobotManager` as a parameter and produces a fitness for the robot
+    #         :param mutation_operator: operator to be used in mutation
+    #         :param mutation_conf: configuration for mutation operator
+    #         :param crossover_operator: operator to be used in crossover
+    #         :param selection: selection type
+    #         :param parent_selection: selection type during parent selection
+    #         :param population_management: type of population management ie. steady state or generational
+    #         :param evaluation_time: duration of an experiment
+    #         :param experiment_name: name for the folder of the current experiment
+    #         :param experiment_management: object with methods for managing the current experiment
+    #         :param offspring_size (optional): size of offspring (for steady state)
+    population_conf = PopulationConfig(
+        population_size=population_size,
+        genotype_constructor=random_initialization,
+        genotype_conf=genotype_conf,
+        fitness_function=fitness.displacement_velocity,
+        mutation_operator=standard_mutation,
+        mutation_conf=mutation_conf,
+        crossover_operator=standard_crossover,
+        crossover_conf=crossover_conf,
+        selection=lambda individuals: tournament_selection(individuals, 2),
+        parent_selection=lambda individuals: multiple_selection(individuals, 2, tournament_selection),
+        population_management=steady_state_population_management,
+        population_management_selector=tournament_selection,
+        evaluation_time=settings.evaluation_time,
+        offspring_size=offspring_size,
+        experiment_name=settings.experiment_name,
+        experiment_management=experiment_management,
+    )
 
-    def log_summary(self):
-        """
-        :return:
-        """
-        f = self.csv_files['summary']['csv']
-        if not f:
-            return
+    # Define the number of simultaneous simulations [default =1]
+    n_cores = settings.n_cores
 
-        f.writerow((self.current_run, self.age(), len(self.robots),
-                    self.total_size(), self.births, self.deaths))
+############################### SETTING UP THE FIRST NEW GENERATION ###############################
+    # Start the connection to the gazebo simulator with the proper DynamicSupervisor() settings in SimulatorQueue
+    settings = parser.parse_args()
+    simulator_queue = SimulatorQueue(n_cores, settings, settings.port_start)
+    await simulator_queue.start()
 
-    @trollius.coroutine
-    def run(self):
-        """
-        Simple wrapper to complete multiple simulation runs.
-        :return:
-        """
-        while self.current_run < self.conf.num_repetitions:
-            self._running = True
-            yield From(self.run_single())
-            self._running = False
+    # Start the connection of the evaluation script RobotAnalyzer() to the simulator in AnalyzerQueue
+    analyzer_queue = AnalyzerQueue(1, settings, settings.port_start+n_cores)
+    await analyzer_queue.start()
 
-            # Update run counter and clear restore status
-            self.current_run += 1
-            self.do_restore = None
+    # Create a Population object that initialises:
+    #   individuals in the population with an empty list,
+    #   and stores the configuration of the system to the conf variable.
+    population = Population(population_conf, simulator_queue, analyzer_queue, next_robot_id)
 
-            # New: snapshot and restart the simulator after each run,
-            # to be able to deal with memory leaks / slowdowns better.
-            yield From(self.create_snapshot())
-            sys.exit(22)
+    # Create the next generation based on a current population by:
+    #   Loading the last generation/offspring of a previous experiment (after a crash),
+    #   or initializing a first generation for a new experiment
+    if do_recovery:
+        # loading a previous state of the experiment
+        await population.load_snapshot(gen_num)
+        if gen_num >= 0:
+            logger.info('Recovered snapshot '+str(gen_num)+', pop with ' + str(len(population.individuals))+' individuals')
+        if has_offspring:
+            individuals = await population.load_offspring(gen_num, population_size, offspring_size, next_robot_id)
+            gen_num += 1
+            logger.info('Recovered unfinished offspring '+str(gen_num))
 
-    @trollius.coroutine
-    def run_single(self):
-        """
-        :return:
-        """
-        conf = self.conf
-        insert_queue = []
+            if gen_num == 0:
+                await population.init_pop(individuals)
+            else:
+                population = await population.next_gen(gen_num, individuals)
 
-        if not self.do_restore or not self.do_restore['running']:
-            # Set initial battery charge
-            self.births = 0
-            self.deaths = 0
+            experiment_management.export_snapshots(population.individuals, gen_num)
+    else:
+        # starting a new experiment
+        experiment_management.create_exp_folders()
+        await population.init_pop()
+        experiment_management.export_snapshots(population.individuals, gen_num)
 
-            # Generate a starting population
-            trees, bboxes = yield From(self.generate_population(
-                    n=conf.population_size
-            ))
-            insert_queue = zip(trees, bboxes, [None for _ in range(len(trees))])
+################################## RUN THE REST OF THE EXPERIMENT ##################################
+    # Start the while loop that produces new generations based on previous one
+    while gen_num < num_generations-1:
+        gen_num += 1
+        population = await population.next_gen(gen_num)
+        experiment_management.export_snapshots(population.individuals, gen_num)
 
-        # Simple loop timing mechanism
-        timers = {}
-        this = self
+    # output result after completing all generations...
+    # experiment_folder = .../revolve/data/<experiment_name>/<run>
 
-        def timer(name, t):
-            """
-            :param t:
-            :param name:
-            :return:
-            """
-            if this.last_time is None:
-                return False
-
-            if name not in timers:
-                timers[name] = this.last_time
-                return False
-
-            if float(this.last_time - timers[name]) > t:
-                timers[name] = this.last_time
-                return True
-
-            return False
-
-        # Some variables
-        real_time = time.time()
-        rtf_interval = 10.0
-        sleep_time = 0.1
-        started = False
-        t_eval = self.conf.evaluation_time + self.conf.warmup_time
-        robot_limit = self.conf.population_limit
-
-        birth_interval = t_eval
-        kill_interval = 2 * birth_interval
-
-        while True:
-            if insert_queue and (not started or timer('insert_queue', 1.0)):
-                tree, bbox, parents = insert_queue.pop()
-                res = yield From(self.birth(tree, bbox, parents))
-                if res:
-                    yield From(res)
-
-            if not started:
-                # Start the world
-                yield From(wait_for(self.pause(False)))
-                started = True
-
-            # Perform operations only if there are no items
-            # in the insert queue, makes snapshotting easier.
-            if insert_queue:
-                # Space out robot inserts with one simulation second
-                # to allow them to drop in case they are too close.
-                # Sleep for a very small interval every time until
-                # all inserts are done
-                yield From(trollius.sleep(0.01))
-                continue
-
-            # Book keeping
-            if timer('snapshot', 100.0):
-                # Snapshot the world every 100 simulation seconds
-                yield From(self.create_snapshot())
-                yield From(wait_for(self.pause(False)))
-
-            if timer('log_fitness', 5.0):
-                # Log overall fitness every 5 simulation seconds
-                self.log_fitness()
-                self.log_summary()
-
-            if timer('rtf', rtf_interval):
-                # Print RTF to screen every so often
-                nw = time.time()
-                diff = nw - real_time
-                real_time = nw
-                print("RTF: %f" % (rtf_interval / diff))
-
-            if timer('death', kill_interval):
-                futs = yield From(self.kill_robots())
-
-                if futs:
-                    yield From(multi_future(futs))
-
-            if timer('birth', birth_interval) and \
-               len(self.robots) < robot_limit:
-                if self.births >= self.conf.birth_limit:
-                    # Stop the experiment
-                    break
-
-                triplet = yield From(self.produce_individual())
-                if triplet:
-                    insert_queue.append(triplet)
-
-            yield From(trollius.sleep(sleep_time))
-
-        # Delete all robots and reset the world, just in case a new run
-        # will be started.
-        yield From(wait_for(self.delete_all_robots()))
-        yield From(wait_for(self.reset()))
-        yield From(wait_for(self.pause(True)))
-        yield From(trollius.sleep(0.5))
-
-
-@trollius.coroutine
-def run():
-    """
-    :return:
-    """
-    conf = parser.parse_args()
-    world = yield From(OnlineEvoManager.create(conf))
-    yield From(world.run())
-    # yield From(world.teardown())
-    # Start a run loop to do some stuff
-    while True:
-        # Print robot fitness every second
-        print ("Robot fitness is {fitness}".format(fitness=42))
-        yield From(trollius.sleep(1.0))
-
-def main():
-    try:
-        loop = trollius.get_event_loop()
-        loop.run_until_complete(run())
-    except KeyboardInterrupt:
-        print("Got Ctrl+C, shutting down.")
-
-
-if __name__ == '__main__':
-    main()
 ```
+A 'clean' version of this script can be found in /experiments/examples/yaml/manager_pop.py
+
+
+---
+*See next: [Tutorial 5: Setting the Parameters][next-tutorial]*
+
+---
+
+[prev-tutorial]: ./Tutorial-3%3A-Inserting-a-Robot
+[next-tutorial]: ./Tutorial-5%3A-Setting-the-Parameters
