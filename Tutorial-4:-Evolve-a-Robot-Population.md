@@ -1,6 +1,4 @@
-Here we will learn how the process of adding a robot into a Gazebo world works.
-
-## Step 1: Writing the script
+Here we will learn how the process of evolving a robot population into a Gazebo world works.
 1. Withing the project root create an empty file `tutorial4.py`.
 2. Make sure it is executable:
     ```bash
