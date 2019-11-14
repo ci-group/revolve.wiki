@@ -157,7 +157,7 @@ In a clean Mac OS X installation you can install pre-compiled versions of all de
     ```bash
     cd gazebo
     mkdir build && cd build
-    cmake .. -DENABLE_SSE4=1 \    ~/projects/gazebo/build
+    cmake .. -DENABLE_SSE4=1 \
          -DCMAKE_INSTALL_PREFIX=~/installed/gazebo_debug \
          -DQWT_WIN_INCLUDE_DIR=/usr/local/lib/qwt.framework/Headers \
          -DQWT_WIN_LIBRARY_DIR=/usr/local/lib/qwt.framework \
