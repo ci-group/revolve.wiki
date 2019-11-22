@@ -69,8 +69,8 @@ If you installed all the necessary prerequisites described in [[Installation Ins
                  protobuf protobuf-c \
                  sdformat6           \
                  eigen               \
-                 yaml-cpp
-    #TODO boost-python3-devel
+                 yaml-cpp            \
+                 boost-python3
     ```
 
 1. Install `virtualenv`:
