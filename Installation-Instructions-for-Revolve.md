@@ -27,12 +27,13 @@ If you installed all the necessary prerequisites described in [[Installation Ins
                          libignition-transport4-dev   \
                          libsdformat6-dev             \
                          libsimbody-dev               \
-                         libnlopt-cxx-dev             \
+                         libnlopt-dev                 \
                          libyaml-cpp-dev              \
                          virtualenv                   \
                          python                       \
                          graphviz                     \
-                         libcairo2-dev
+                         libcairo2-dev                \
+                         libeigen3-dev
     #TODO boost-python3-devel
     ```
     Depending on your Ubuntu version some packages may be unable to locate. This may or may not be a problem, just keep track of these package names.
