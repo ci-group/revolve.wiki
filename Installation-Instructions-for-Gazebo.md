@@ -136,7 +136,7 @@ In a clean Mac OS X installation you can install pre-compiled versions of all de
     ![](images/gazebo9-start.png?raw=true)
 
     Note for Ubuntu: 
-    Update the server in ~/.ignition/fuel/config.yamlfrom https://api.ignitionfuel.org to https://api.ignitionrobotics.org
+    Update the server in ~/.ignition/fuel/config.yaml from https://api.ignitionfuel.org to https://api.ignitionrobotics.org
 
     Note for VMWare:
     ```bash
