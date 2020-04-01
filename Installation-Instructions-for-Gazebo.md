@@ -135,6 +135,14 @@ In a clean Mac OS X installation you can install pre-compiled versions of all de
     The result of this command should be:
     ![](images/gazebo9-start.png?raw=true)
 
+    Note for Ubuntu: 
+    Update the server in ~/.ignition/fuel/config.yamlfrom https://api.ignitionfuel.org to https://api.ignitionrobotics.org
+
+    Note for VMWare:
+    ```bash
+    export SVGA_VGPU10=0
+    echo "export SVGA_VGPU10=0" >> ~/.profile
+    ```
 ---
 *See next: [Installation instructions for Revolve][revolve-linux-instructions]*
 
