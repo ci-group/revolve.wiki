@@ -61,7 +61,11 @@ Here we explain the build instructions for Ubuntu and Mac OS X.
     export PATH=~/installed/gazebo_debug/bin:$PATH
     export LD_LIBRARY_PATH=~/installed/gazebo_debug/lib64
     gzserver --verbose
-    ```
+    ``` 
+    Check where the library is installed, either can use lib instead of lib64
+    ```bash
+    export LD_LIBRARY_PATH=~/installed/gazebo_debug/lib
+    ``` 
     The result of this command should be:
     ```bash
     Gazebo multi-robot simulator, version 10.1.0
