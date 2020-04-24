@@ -98,7 +98,7 @@ For pkg-config to find libffi you may need to set:
 
 1. Go to the next step to install [Revolve][install-revolve]
 
-# 3. Set up Revolve
+# 3. Install Revolve
 
 1. Clone the Revolve project locally:
     ```bash
@@ -215,9 +215,9 @@ Congratulations! You Revolve kit is set up and running. Now you can start runnin
 
 ---
 
-[instructions-ubuntu]: ##ubuntu
-[instructions-fedora]: ##fedora
-[instructions-mac]: ##mac-os-x
-[install-revolve]: #set-up-revolve
+[instructions-ubuntu]: #ubuntu
+[instructions-fedora]: #fedora
+[instructions-mac]: #mac-os-x
+[install-revolve]: #3-install-revolve
 
 [tutorials]: ./Home#tutorials
