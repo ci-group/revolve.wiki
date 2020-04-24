@@ -1,9 +1,14 @@
 This page describes how to set and start up the Revolve framework.
-If you installed all the necessary prerequisites described in [[Installation Instructions for Gazebo]], then you can proceed with the setup instructions on this page.
+
+# 1. Install simulator prerequisites
+
+Installed all the necessary prerequisites described in [[Installation Instructions for Gazebo]], then you can proceed with the setup instructions on this page.
+
+# 2. Install revolve prerequisites
 
 [ **[Ubuntu][instructions-ubuntu]** .  **[Fedora][instructions-fedora]** . **[Mac OS X][instructions-mac]** ]
 
-# Install prerequisites on Ubuntu
+## Ubuntu
 
 1. Install the required dependencies for Revolve:
     ```bash
@@ -40,7 +45,7 @@ If you installed all the necessary prerequisites described in [[Installation Ins
 
 1. Go to the next step to install [Revolve][install-revolve]
 
-# Install prerequisites on Fedora
+## Fedora
 1. Install the required dependencies for Revolve:
     ```bash
     sudo dnf install cmake               \
@@ -59,7 +64,7 @@ If you installed all the necessary prerequisites described in [[Installation Ins
 
 1. Go to the next step to install [Revolve][install-revolve]
 
-# Install prerequisites on Mac OS X
+## Mac OS X
 
 1. Install most of the dependencies using `brew`:
     ```bash
@@ -93,7 +98,7 @@ For pkg-config to find libffi you may need to set:
 
 1. Go to the next step to install [Revolve][install-revolve]
 
-# Set up Revolve
+# 3. Set up Revolve
 
 1. Clone the Revolve project locally:
     ```bash
@@ -210,9 +215,9 @@ Congratulations! You Revolve kit is set up and running. Now you can start runnin
 
 ---
 
-[instructions-ubuntu]: #install-prerequisites-on-ubuntu
-[instructions-fedora]: #install-prerequisites-on-fedora
-[instructions-mac]: #install-prerequisites-on-mac-os-x
+[instructions-ubuntu]: ##ubuntu
+[instructions-fedora]: ##fedora
+[instructions-mac]: ##mac-os-x
 [install-revolve]: #set-up-revolve
 
 [tutorials]: ./Home#tutorials
