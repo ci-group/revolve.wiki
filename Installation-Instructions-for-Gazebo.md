@@ -105,6 +105,10 @@ In a clean Mac OS X installation you can install pre-compiled versions of all de
     ```bash
     brew install gazebo9
     ```
+   When the library libBulletSoftBody can not be found, then use:
+   '''bash
+   brew install gazebo9 --build-from-source
+   '''
    and check if the right version is installed
     ```bash
     gazebo --version
