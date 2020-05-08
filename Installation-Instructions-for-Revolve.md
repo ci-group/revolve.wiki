@@ -39,6 +39,7 @@ Installed all the necessary prerequisites described in [[Installation Instructio
                          python3.7-dev                \
                          graphviz                     \
                          libcairo2-dev                \
+                         python3-cairocffi            \
                          libeigen3-dev
     #TODO boost-python3-devel
     ```
