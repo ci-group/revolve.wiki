@@ -3,6 +3,8 @@ It was designed with an idea of simplifying the process of running the experimen
 Here, we will learn how to write a script that runs Gazebo.
 Now, let's make our first script!
 
+Test this out with checking out        
+
 ## Step 1: Writing the script
 Presuming you are writing within Revolve project
 1. Withing the project root create an empty file `tutorial1.py`.
@@ -34,7 +36,7 @@ For now, we will show examples from the virtual environment.
 
 5. Run the script:
     ```bash
-    (.venv) ./revolve.py --simulator-cmd=gazebo --manager ./tutorial1.py
+    (.venv) ./revolve.py --simulator-cmd=gazebo --manager=tutorial/tutorial1.py
     ```
 
 The output should be:
