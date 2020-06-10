@@ -3,7 +3,7 @@ It was designed with an idea of simplifying the process of running the experimen
 Here, we will learn how to write a script that runs Gazebo.
 Now, let's make our first script!
 
-Test this out with checking out        
+Test this out with checking out `git checkout tutorial` and you can find the tutorial code in the tutorial folder located in the root of the repository.      
 
 ## Step 1: Writing the script
 Presuming you are writing within Revolve project
