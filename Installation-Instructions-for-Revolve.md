@@ -62,6 +62,7 @@ Installed all the necessary prerequisites described in [[Installation Instructio
                      python3-virtualenv  \
                      NLopt-devel         \
                      boost-python3-devel \
+                     python3-devel       \
                      cairo-devel
     ```
 
