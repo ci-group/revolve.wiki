@@ -60,6 +60,7 @@ Installed all the necessary prerequisites described in [[Installation Instructio
                      gazebo-devel        \
                      bullet-devel        \
                      python3-virtualenv  \
+                     NLopt-devel         \
                      boost-python3-devel \
                      cairo-devel
     ```
