@@ -93,7 +93,12 @@ Here we explain the build instructions for Ubuntu and Mac OS X.
 
 # Build Gazebo on Fedora
 
-TODO
+Dependencies:
+```
+sudo dnf install bullet-devel ignition-cmake-devel ignition-transport-devel ignition-msgs-devel ogre-devel boost-devel sdformat-devel qt5-devel protobuf-devel freeimage-devel tbb-devel libtar-devel libcurl-devel tinyxml2-devel qwt-devel
+# for recording:
+sudo dnf install ffmpeg-devel
+```
 
 # Build Gazebo on Mac OS X
 
