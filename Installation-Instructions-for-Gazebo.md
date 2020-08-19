@@ -54,8 +54,6 @@ Here we explain the installation instructions for Ubuntu and Mac OS X.
     ```bash
     gazebo
     ```
-    The result of this command should be:
-    ![](images/gazebo9-start.png?raw=true)
 
     Note for VMWare:
     ```bash
@@ -63,6 +61,10 @@ Here we explain the installation instructions for Ubuntu and Mac OS X.
     echo "export SVGA_VGPU10=0" >> ~/.profile
     ```
 
+    The result of this command should be:
+    ![](images/gazebo9-start.png?raw=true)
+
+   
 ---
 *See next: [Installation instructions for Revolve][revolve-linux-instructions]*
 
