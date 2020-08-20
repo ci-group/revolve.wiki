@@ -15,7 +15,8 @@ If you have a Windows machine and want to test out the Revolve platform, you can
 Select about 30GB for the disc size and customise the virtual machine configurations.
 Check how much you can push the resources of your virtual machine but keep it manageable for the host system to run in the background. The following setup is specific to my machine you should configure according to your own device. So you can allocate about 75% of the RAM usage to  your virtual machine, and increase the number of processors if you can spare the resources. 
 
-
+![Memory](images/vm_memory.png?raw=true)
+![Cores](images/vm_cores.png?raw=true)
 
 Additionally you can increase the graphical memory in the settings of the virtual machine to allocate more resources. 
 
