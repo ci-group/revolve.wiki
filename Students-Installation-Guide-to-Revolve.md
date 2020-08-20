@@ -19,7 +19,7 @@ Check how much you can push the resources of your virtual machine but keep it ma
 
 Additionally you can increase the graphical memory in the settings of the virtual machine to allocate more resources. 
 
-![Graphics](https://1drv.ms/u/s!AgPtgTRcuFq3oYs7kfeFiOeJQEZgvQ)
+![Graphics](images/vm_graphics.png?raw=true)
 
 6.	Launch the virtual machine and start installing Ubuntu. Now you are able to continue with the ubuntu installation steps for [Gazebo](https://github.com/ci-group/revolve/wiki/Installation-Instructions-for-Gazebo#install-gazebo-on-ubuntu) and [Revolve](https://github.com/ci-group/revolve/wiki/Installation-Instructions-for-Revolve#ubuntu). 
 
