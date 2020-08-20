@@ -1,3 +1,5 @@
+
+***
 # Getting started with Revolve
 If you have a Ubuntu, Fedora or Mac machine you can continue to first install [Gazebo (simulator)](https://github.com/ci-group/revolve/wiki/Installation-Instructions-for-Gazebo#install-gazebo-on-ubuntu) and then install [Revolve (project)](https://github.com/ci-group/revolve/wiki/Installation-Instructions-for-Revolve#ubuntu). We recommend that you fork the [Revolve project](https://github.com/ci-group/revolve) and then clone it to your workspace. 
 
@@ -11,9 +13,13 @@ If you have a Windows machine and want to test out the Revolve platform, you can
 5.	Select the Ubuntu Image and click Next.
 
 Select about 30GB for the disc size and customise the virtual machine configurations.
-Check how much you can push the resources of your virtual machine but keep it manageable for the host system to run in the background. The following setup is specific to my machine you should configure according to your own device. So you can allocate about 75% of the RAM usage to  your virtual machine, and increase the number of processors if you can spare the resources. Additionally you can increase the graphical memory in the settings of the virtual machine to allocate more resources. 
+Check how much you can push the resources of your virtual machine but keep it manageable for the host system to run in the background. The following setup is specific to my machine you should configure according to your own device. So you can allocate about 75% of the RAM usage to  your virtual machine, and increase the number of processors if you can spare the resources. 
 
 
+
+Additionally you can increase the graphical memory in the settings of the virtual machine to allocate more resources. 
+
+![Graphics](https://1drv.ms/u/s!AgPtgTRcuFq3oYs7kfeFiOeJQEZgvQ)
 
 6.	Launch the virtual machine and start installing Ubuntu. Now you are able to continue with the ubuntu installation steps for [Gazebo](https://github.com/ci-group/revolve/wiki/Installation-Instructions-for-Gazebo#install-gazebo-on-ubuntu) and [Revolve](https://github.com/ci-group/revolve/wiki/Installation-Instructions-for-Revolve#ubuntu). 
 
@@ -50,4 +56,3 @@ One members of your team can email d.zeeuwe@vu.nl with your group-number and use
 3.	ssh -p 8888 <abc123>@localhost
 
 From here you can follow the [Revolve](https://github.com/ci-group/revolve/wiki/Installation-Instructions-for-Revolve) installation by installing your own forked Revolve version.
-
