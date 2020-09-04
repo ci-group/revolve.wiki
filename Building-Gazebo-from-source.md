@@ -100,6 +100,16 @@ sudo dnf install bullet-devel ignition-cmake-devel ignition-transport-devel igni
 sudo dnf install ffmpeg-devel
 ```
 
+# Build Gazebo on Archlinux
+
+Dependencies:
+```
+sudo pacman -S bullet boost qt5 protobuf freeimage tbb libtar curl tinyxml2 qwt --needed
+from aur: ignition-tools ignition-cmake-0 ignition-math-4 ignition-transport-4 ignition-msgs-1 ogre-1.9 sdformat-6 
+# for recording:
+sudo pacman -S ffmpeg
+```
+
 # Build Gazebo on Mac OS X
 
 In a clean Mac OS X installation you can install pre-compiled versions of all dependencies:
