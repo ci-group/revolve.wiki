@@ -105,7 +105,7 @@ In a clean Mac OS X installation you can install pre-compiled versions of all de
 
 5. Install Gazebo on your machine:
     ```bash
-    brew install gazebo9
+    brew install gazebo9 
     ```
    When the library libBulletSoftBody can not be found, then use:
    ```bash
@@ -121,6 +121,11 @@ In a clean Mac OS X installation you can install pre-compiled versions of all de
     Copyright (C) 2012 Open Source Robotics Foundation.
     Released under the Apache 2 License.
     http://gazebosim.org
+    ```
+    
+    For the newest version of MacOS 11 we recommend installing gazebo 11 instead, but if you are on the latest update 11.1, you need to create an symlink due to a broken gazebo build. 
+    ```bash
+    ln -s /Library/Developer/CommandLineTools/SDKs/MacOSX11.1.sdk/ /Library/Developer/CommandLineTools/SDKs/MacOSX11.0.sdk
     ```
 
 5. Test if the installation was successful. You can do this in two ways.
