@@ -80,7 +80,7 @@ In a clean Mac OS X installation you can install pre-compiled versions of all de
 
 1. If not already available, install [Homebrew](https://brew.sh/):
     ```bash
-    ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     ```
 
 2. Install [XQuartz](https://www.xquartz.org/), which provides X11 support and is required by Gazebo and OGRE.
