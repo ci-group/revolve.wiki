@@ -80,10 +80,10 @@ In a clean Mac OS X installation you can install pre-compiled versions of all de
 
 1. If not already available, install [Homebrew](https://brew.sh/):
     ```bash
-    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
     ```
 
-2. Install [XQuartz](https://www.xquartz.org/), which provides X11 support and is required by Gazebo and OGRE.
+2. Install [XQuartz](https://www.xquartz.org/releases/index.html), which provides X11 support and is required by Gazebo and OGRE.
 
 3. For **10.8** and earlier, install [Xcode command-line tools](https://stackoverflow.com/questions/9329243/xcode-install-command-line-tools) by downloading them from Apple. For **10.9** and later, the system should prompt you to install them when you install Homebrew in step 1, otherwise install it with:
     ```bash
@@ -105,11 +105,12 @@ In a clean Mac OS X installation you can install pre-compiled versions of all de
 
 5. Install Gazebo on your machine:
     ```bash
-    brew install gazebo9 
+    brew tap osrf/simulation
+    brew install gazebo11 
     ```
    When the library libBulletSoftBody can not be found, then use:
    ```bash
-   brew install gazebo9 --build-from-source
+   brew install gazebo11 --build-from-source
    ```
    and check if the right version is installed
     ```bash
@@ -117,13 +118,14 @@ In a clean Mac OS X installation you can install pre-compiled versions of all de
     ```
     The result of this command should be:
     ```bash
-    Gazebo multi-robot simulator, version 9.6.0
+    Gazebo multi-robot simulator, version 11.3.0
     Copyright (C) 2012 Open Source Robotics Foundation.
     Released under the Apache 2 License.
     http://gazebosim.org
+
     ```
     
-    For the newest version of MacOS 11 we recommend installing gazebo 11 instead, but if you are on the latest update 11.1, you need to create an symlink due to a broken gazebo build. 
+    If you are on the newest version of MacOS 11.1, you need to create an symlink due to a broken gazebo build. 
     ```bash
     ln -s /Library/Developer/CommandLineTools/SDKs/MacOSX11.1.sdk/ /Library/Developer/CommandLineTools/SDKs/MacOSX11.0.sdk
     ```
@@ -135,14 +137,16 @@ In a clean Mac OS X installation you can install pre-compiled versions of all de
     ```
     The result of this command should be:
     ```bash
-    Gazebo multi-robot simulator, version 9.6.0
-    Copyright (C) 2012-2015 Open Source Robotics Foundation.
+    Gazebo multi-robot simulator, version 11.3.0
+    Copyright (C) 2012 Open Source Robotics Foundation.
     Released under the Apache 2 License.
     http://gazebosim.org
 
-    [Msg] Waiting for master.
+
+    [[Msg] Waiting for master.
     [Msg] Connected to gazebo master @ http://127.0.0.1:11345
-    [Msg] Publicized address: 192.168.1.72
+    [Msg] Publicized address: 192.168.2.219
+
     ```
     When an [Err] Error in REST message appears, update the server url in the `~/.ignition/fuel/config.yaml` file from "https://api.ignitionfuel.org" to "https://api.ignitionrobotics.org"
   * Second, if `gzserver` works as expected you can run `gazebo`:
@@ -150,7 +154,7 @@ In a clean Mac OS X installation you can install pre-compiled versions of all de
     gazebo
     ```
     The result of this command should be:
-    ![](images/gazebo9-start.png?raw=true)
+    ![](images/gazebo11-start.png?raw=true)
 
 ---
 *See next: [Installation instructions for Revolve][revolve-linux-instructions]*
