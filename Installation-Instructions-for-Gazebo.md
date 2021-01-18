@@ -105,7 +105,6 @@ In a clean Mac OS X installation you can install pre-compiled versions of all de
 
 5. Install Gazebo on your machine:
     ```bash
-    brew tap osrf/simulation
     brew install gazebo11 
     ```
    When the library libBulletSoftBody can not be found, then use:
@@ -154,7 +153,7 @@ In a clean Mac OS X installation you can install pre-compiled versions of all de
     gazebo
     ```
     The result of this command should be:
-    ![](images/gazebo11-start.png?raw=true)
+    ![](images/gazebo9-start.png?raw=true)
 
 ---
 *See next: [Installation instructions for Revolve][revolve-linux-instructions]*
