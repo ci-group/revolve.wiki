@@ -123,7 +123,7 @@ For pkg-config to find libffi you may need to set:
 3. Create a Python virtual environment:
     ```bash
     cd $REV_HOME
-    virtualenv --python python3.7 .venv
+    virtualenv --python python3.9 .venv
     source .venv/bin/activate
     ```
     **Note**: Keep in mind that your virtual environment should be set for **Python 3**, not Python 2.
