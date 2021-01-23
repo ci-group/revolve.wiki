@@ -63,7 +63,7 @@ OK, let's insert it now in the simulator and see how it looks.
 ## Step 1: Inserting a model
 
 Presuming you are writing within Revolve project
-1. Withing the project root create an empty file `tutorial2.py`.
+1. Within the project root create an empty file `tutorial2.py`.
 2. Make sure it is executable:
     ```bash
     sudo chmod +x tutorial2.py
@@ -170,3 +170,15 @@ In the next step we will see how to do that in Python.
 
 
 ***
+
+
+---
+*See next: [Tutorial 3: Inserting a Robot][next-tutorial]*
+
+---
+
+[prev-tutorial]: ./Tutorial-1%3A-Making-Your-First-Script
+[next-tutorial]: ./Tutorial-3%3A-Inserting-a-Robot
+[sdf-spec]:      http://sdformat.org/spec
+[stl-wiki]:      https://en.wikipedia.org/wiki/STL_%28file_format%29
+[dae-wiki]:      https://en.wikipedia.org/wiki/COLLADA
