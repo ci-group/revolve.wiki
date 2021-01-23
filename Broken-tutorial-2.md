@@ -144,14 +144,3 @@ if __name__ == "__main__":
 You can find this example with other tutorial scripts within Revolve [experiments/examples](../blob/master/experiments/examples/) directory.
 
 This tutorial gives you some basic idea of how it all works. Now, let us insert some robots into the world!
-
----
-*See next: [Tutorial 3: Inserting a Robot][next-tutorial]*
-
----
-
-[prev-tutorial]: ./Tutorial-1%3A-Making-Your-First-Script
-[next-tutorial]: ./Tutorial-3%3A-Inserting-a-Robot
-[sdf-spec]:      http://sdformat.org/spec
-[stl-wiki]:      https://en.wikipedia.org/wiki/STL_%28file_format%29
-[dae-wiki]:      https://en.wikipedia.org/wiki/COLLADA
