@@ -10,8 +10,8 @@ The **Revolve** software kit is designed as a tool for performing artificial evo
 * [[Tutorial 1: Making Your First Script]]
 * [[Tutorial 2: Inserting a Model]]
 * [[Tutorial 3: Inserting a Robot]]
-* [[Tutorial 4: Evolve a Robot Population]]
-* [[Tutorial 5: Setting the Parameters]]
+* [[Tutorial 4: Prepare the Population Configuration]]
+* [[Tutorial 5: Setting up Experiments]]
 * [[Tutorial 6: Debugging the Code]]
 
 # Experiments
