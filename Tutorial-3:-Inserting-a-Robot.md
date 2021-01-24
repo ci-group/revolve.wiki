@@ -1,7 +1,7 @@
 Here we will learn how the process of adding a robot into a Gazebo world works.
 
 ## Step 1: Loading a Robot
-1. Withing the project root create an empty file `tutorial3.py`.
+1. Within the project root create an empty file `tutorial3.py`.
 2. Make sure it is executable:
     ```bash
     sudo chmod +x tutorial3.py
