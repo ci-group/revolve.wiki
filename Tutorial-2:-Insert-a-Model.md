@@ -173,12 +173,12 @@ In the next step we will see how to do that in Python.
 
 
 ---
-*See next: [Tutorial 3: Inserting a Robot][next-tutorial]*
+*See next: [Tutorial 3: Insert a Robot][next-tutorial]*
 
 ---
 
-[prev-tutorial]: ./Tutorial-1%3A-Making-Your-First-Script
-[next-tutorial]: ./Tutorial-3%3A-Inserting-a-Robot
+[prev-tutorial]: ./Tutorial-1%3A-Make-Your-First-Script
+[next-tutorial]: ./Tutorial-3%3A-Insert-a-Robot
 [sdf-spec]:      http://sdformat.org/spec
 [stl-wiki]:      https://en.wikipedia.org/wiki/STL_%28file_format%29
 [dae-wiki]:      https://en.wikipedia.org/wiki/COLLADA
