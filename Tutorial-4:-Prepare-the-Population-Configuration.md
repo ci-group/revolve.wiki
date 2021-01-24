@@ -1,5 +1,5 @@
 Here we will learn how to repare the Population Configuration for an experiment.
-1. Withing the project root create an empty file `tutorial4.py`.
+1. Within the project root create an empty file `tutorial4.py`.
 2. Make sure it is executable:
     ```bash
     sudo chmod +x tutorial4.py
@@ -88,9 +88,10 @@ async def run():
     ```
 
 You should get an output like this:
+ ```
 STARTING
 FINISHED
-
+ ```
 ---
 *See next: [Tutorial 5: Setting up experiments][next-tutorial]*
 
