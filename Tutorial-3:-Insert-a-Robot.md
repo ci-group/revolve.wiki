@@ -136,8 +136,8 @@ You should get an output like this (the robot in the picture should be different
     [manager] Robot fitness is 0.0
     ```
 ---
-*See next: [Tutorial 4: Evolving a Robot population][next-tutorial]*
+*See next: [Tutorial 4: Prepare the Population Configuration][next-tutorial]*
 
 ---
-[prev-tutorial]: ./Tutorial-2%3A-Inserting-a-Model/_edit
+[prev-tutorial]: ./Tutorial-2%3A-Insert-a-Model/_edit
 [next-tutorial]: ./Tutorial-4%3A-Prepare-the-Population-Configuration
