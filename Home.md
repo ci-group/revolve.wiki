@@ -7,12 +7,12 @@ The **Revolve** software kit is designed as a tool for performing artificial evo
 * Installation instructions for [Gazebo][gazebo-installation] and [Revolve][revolve-installation]
 
 # Tutorials
-* [[Tutorial 1: Making Your First Script]]
-* [[Tutorial 2: Inserting a Model]]
-* [[Tutorial 3: Inserting a Robot]]
+* [[Tutorial 1: Make Your First Script]]
+* [[Tutorial 2: Insert a Model]]
+* [[Tutorial 3: Insert a Robot]]
 * [[Tutorial 4: Prepare the Population Configuration]]
-* [[Tutorial 5: Setting up Experiments]]
-* [[Tutorial 6: Debugging the Code]]
+* [[Tutorial 5: Set up Experiments]]
+* [[Tutorial 6: Debug the Code]]
 
 # Experiments
 * _[[Statistical Tests Selection]]_
