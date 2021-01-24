@@ -236,9 +236,9 @@ unhandled message type: topic_namespace_add
 
 ```
 ---
-*See next: [Tutorial 6: Debugging the Code][next-tutorial]*
+*See next: [Tutorial 6: Debug the Code][next-tutorial]*
 
 ---
 
-[prev-tutorial]: ./Tutorial-4%3A-Inserting-a-Robot
-[next-tutorial]: ./Tutorial-6%3A-Debugging-the-Code
+[prev-tutorial]: ./Tutorial-4%3A-Insert-a-Robot
+[next-tutorial]: ./Tutorial-6%3A-Debug-the-Code
