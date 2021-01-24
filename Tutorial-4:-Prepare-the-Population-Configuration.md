@@ -93,9 +93,9 @@ STARTING
 FINISHED
  ```
 ---
-*See next: [Tutorial 5: Setting up experiments][next-tutorial]*
+*See next: [Tutorial 5: Set up experiments][next-tutorial]*
 
 ---
 
-[prev-tutorial]: ./Tutorial-3%3A-Inserting-a-Robot
-[next-tutorial]: ./Tutorial-5%3A-Setting-up-experiments
+[prev-tutorial]: ./Tutorial-3%3A-Insert-a-Robot
+[next-tutorial]: ./Tutorial-5%3A-Set-up-experiments
