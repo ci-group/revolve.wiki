@@ -1,5 +1,5 @@
-Here we will learn the process of setting up an experiment.
-1. Withing the project root create an empty file `tutorial5.py`.
+Here we will learn the process of setting up experiments.
+1. Within the project root create an empty file `tutorial5.py`.
 2. Make sure it is executable:
     ```bash
     sudo chmod +x tutorial5.py
