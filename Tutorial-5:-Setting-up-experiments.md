@@ -155,8 +155,12 @@ async def run():
     (.venv) ./revolve.py --simulator-cmd=gazebo --manager ./tutorial5.py
     ```
 
-You should get an output like this:
+You should get an output like this (the robot in the picture might be different):
 
+![Gazebo screen capture](images/revolve-robot.png?raw=true)
+
+
+```
 STARTING
 [2021-01-23 18:40:38,295    revolve] INFO     Activated run 1 of experiment default_experiment
 [2021-01-23 18:40:38,296   gazebo_0] INFO     Created Supervisor with:
@@ -230,6 +234,7 @@ unhandled message type: topic_namespace_add
 [2021-01-23 18:40:58,878    revolve] INFO     Robot robot_11 was measured.
 [2021-01-23 18:40:58,880    revolve] INFO     Robot 12 was late-developed.
 
+```
 ---
 *See next: [Tutorial 6: Debugging the Code][next-tutorial]*
 
