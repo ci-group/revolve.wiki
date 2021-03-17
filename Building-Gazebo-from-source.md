@@ -150,6 +150,19 @@ In a clean Mac OS X installation you can install pre-compiled versions of all de
     # TODO others?
     ```
 
+    You may have problems Qt6 that is currently becoming the new default in brew, in case make sure to remove or unlink the qt6 version and install and link qt5
+    ```bash
+    brew unlink qt
+    brew link qt@5
+    ```
+    
+    If you have some compilation errors with eigen and dartsim, do not worry. Just remove dartsim from your system, we are not using it anyway.
+    ```bash
+    brew remove dartsim
+    ```
+    
+
+
 5. Link `gettext` library to `/usr/include` since some of the dependencies may not link properly:
     ```bash
     brew link --force gettext
