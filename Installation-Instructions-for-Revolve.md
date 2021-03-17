@@ -6,6 +6,16 @@ Installed all the necessary prerequisites described in [[Installation Instructio
 
 # 2. Install revolve prerequisites
 
+Most branches now have Multineat as a hard depencency, you may need to install it system wise:
+```
+mkdir cmake-build-multineat
+cd cmake-build-multineat
+cmake ../thirdparty/MultiNEAT -DCMAKE_BUILD_TYPE=Release
+make -j4
+make install
+```
+
+Other OS specific instructions can be found below:
 [ **[Ubuntu][instructions-ubuntu]** .  **[Fedora][instructions-fedora]** . **[Mac OS X][instructions-mac]** ]
 
 ## Ubuntu
