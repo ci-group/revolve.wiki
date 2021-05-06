@@ -202,7 +202,7 @@ In a clean Mac OS X installation you can install pre-compiled versions of all de
          -DCMAKE_INSTALL_PREFIX=~/installed/gazebo_debug \
          -DQWT_WIN_INCLUDE_DIR=/usr/local/lib/qwt.framework/Headers \
          -DQWT_WIN_LIBRARY_DIR=/usr/local/lib/qwt.framework \
-         -DQt5_DIR=Qt5_DIR="$(brew --cellar qt@5)/$(brew list --versions qt@5|tr ' ' '\n'|tail -1)/lib/cmake/Qt5/" \
+         -DQt5_DIR="$(brew --cellar qt@5)/$(brew list --versions qt@5|tr ' ' '\n'|tail -1)/lib/cmake/Qt5/" \
          -DPKG_CONFIG_PATH=/usr/local/opt/tinyxml2/lib/pkgconfig:/usr/local/opt/ogre1.9/lib/pkgconfig:/usr/local/opt/zmq/lib/pkgconfig:/usr/local/lib/pkgconfig/
     make -j4
     make install
