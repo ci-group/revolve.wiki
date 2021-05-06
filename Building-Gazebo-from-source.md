@@ -135,7 +135,6 @@ In a clean Mac OS X installation you can install pre-compiled versions of all de
                  ignition-tools \
                  ignition-transport4 \
                  sdformat6 \
-                 simbody \
                  qt5 \
                  qwt \
                  ogre1.9 \
@@ -155,6 +154,12 @@ In a clean Mac OS X installation you can install pre-compiled versions of all de
     brew unlink qt
     brew link qt@5
     ```
+
+    This does not seem to solve the problem anymore, the solution is to run cmake with the following Enviroment Variable set:
+    ```
+    Qt5_DIR="$(brew --cellar qt@5)/$(brew list --versions qt@5|tr ' ' '\n'|tail -1)/lib/cmake/Qt5/" cmake .. -DENABLE_SSE4=ON -DCMAKE_BUILD_TYPE=.......(build type here)
+    ```
+
     
     If you have some compilation errors with eigen and dartsim, do not worry. Just remove dartsim from your system, we are not using it anyway.
     ```bash
