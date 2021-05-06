@@ -139,7 +139,8 @@ In a clean Mac OS X installation you can install pre-compiled versions of all de
                  qwt \
                  ogre1.9 \
                  tinyxml2 \
-                 bullet
+                 bullet \
+                 libtar
     ```
 
     For optional dependencies:
