@@ -16,7 +16,7 @@ Here we explain the build instructions for Ubuntu and Mac OS X.
     cd gazebo
     mkdir build && cd build
     cmake .. -DENABLE_SSE4=1 \
-             -DCMAKE_INSTALL_PREFIX=~/installed/gazebo_debug
+             -DCMAKE_INSTALL_PREFIX=/usr/local
     make -j4
     make install
     ```
@@ -24,7 +24,7 @@ Here we explain the build instructions for Ubuntu and Mac OS X.
     ```bash
     cmake .. -DENABLE_SSE4=1 \
              -DCMAKE_BUILD_TYPE=Release \
-             -DCMAKE_INSTALL_PREFIX=~/installed/gazebo
+             -DCMAKE_INSTALL_PREFIX=/usr/local
     ```
 
 4. To test if the simulator is working correctly, follow the OS specific instructions.
@@ -58,14 +58,11 @@ Here we explain the build instructions for Ubuntu and Mac OS X.
 4. Test if the installation was successful. You can do this in two ways.
   * First, if you run `gzserver` in verbose mode:
     ```bash
-    export PATH=~/installed/gazebo_debug/bin:$PATH
-    export LD_LIBRARY_PATH=~/installed/gazebo_debug/lib64
+    export LD_LIBRARY_PATH=/usr/local/lib64:/usr/local/lib
     gzserver --verbose
     ``` 
-    Check where the library is installed, either can use lib instead of lib64
-    ```bash
-    export LD_LIBRARY_PATH=~/installed/gazebo_debug/lib
-    ``` 
+    (Check where the library is installed, either can use lib instead of lib64)
+
     The result of this command should be:
     ```bash
     Gazebo multi-robot simulator, version 10.1.0
@@ -79,8 +76,7 @@ Here we explain the build instructions for Ubuntu and Mac OS X.
     ```
   * Second, if `gzserver` works as expected you can run `gazebo`:
     ```bash
-    export PATH=~/installed/gazebo_debug/bin:$PATH
-    export LD_LIBRARY_PATH=~/installed/gazebo_debug/lib64
+    export LD_LIBRARY_PATH=/usr/local/lib64:/usr/local/lib
     gazebo
     ```
     The result of this command should be:
