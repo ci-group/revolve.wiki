@@ -49,7 +49,7 @@ Here we explain the build instructions for Ubuntu and Mac OS X.
                          libignition-common-dev \
                          libignition-math4-dev \
                          libignition-msgs-dev \
-                         libignition-tools1-dev \
+                         libignition-fuel-tools1-dev \
                          libignition-transport4-dev \
                          libsdformat6-dev \
                          libsimbody-dev
