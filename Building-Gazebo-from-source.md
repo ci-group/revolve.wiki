@@ -133,6 +133,7 @@ In a clean Mac OS X installation you can install pre-compiled versions of all de
                  sdformat6 \
                  qt5 \
                  qwt \
+                 tbb@2020 \
                  ogre1.9 \
                  tinyxml2 \
                  bullet \
