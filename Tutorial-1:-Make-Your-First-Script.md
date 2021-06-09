@@ -81,6 +81,7 @@ The `revolve.py` takes care of starting the simulator, but you can connect to it
         connection = await World.create()
         if connection:
             logger.info("Connected to the simulator world.")
+            await asynctio.sleep(5)
     ```
 
 2. Run the script:
