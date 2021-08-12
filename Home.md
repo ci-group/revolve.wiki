@@ -22,7 +22,7 @@ The **Revolve** software kit is designed as a tool for performing artificial evo
 * [[Analysis of Lamarckian Evolution in Morphologically Evolving Robots]]
 
 ----
-[gazebo-requirements]: ./Building-Gazebo-from-source
+[gazebo-requirements]: ./Installation-Instructions-for-Gazebo
 [vrep-requirements]: TBA
 [revolve-requirements]: ./Installation-Requirements-for-Revolve
 [gazebo-installation]: ./Installation-Instructions-for-Gazebo
