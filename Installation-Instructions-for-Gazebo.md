@@ -1,5 +1,5 @@
 Gazebo is the backbone of Revolve kit.
-The current version of Gazebo that we support is Gazebo 9.
+The current version of Gazebo that we support is Gazebo 10&11.
 Here we explain the installation instructions for Ubuntu and Mac OS X.
 
 [ **[Ubuntu][instructions-ubuntu]** .  **[Fedora][instructions-fedora]** . **[Mac OS X][instructions-mac]** ]
@@ -30,7 +30,7 @@ Here we explain the installation instructions for Ubuntu and Mac OS X.
 
 3. Install Gazebo on your machine:
     ```bash
-    sudo apt-get install libgazebo9-dev gazebo9
+    sudo apt-get install libgazebo11-dev gazebo11
     ```
 
 4. Test if the installation was successful. You can do this in two ways.
@@ -40,7 +40,7 @@ Here we explain the installation instructions for Ubuntu and Mac OS X.
     ```
     The result of this command should be:
     ```bash
-    Gazebo multi-robot simulator, version 9.6.0
+    Gazebo multi-robot simulator, version 11.0
     Copyright (C) 2012-2015 Open Source Robotics Foundation.
     Released under the Apache 2 License.
     http://gazebosim.org
@@ -124,9 +124,14 @@ In a clean Mac OS X installation you can install pre-compiled versions of all de
 
     ```
     
-    If you are on the newest version of MacOS 11.1, you need to create an symlink due to a broken gazebo build. 
+    Troubleshooting DifferentialCPG issue with installing gazebo v11:
+    you have to change line at line 446 of revolve/cpprevolve/revolve/gazebo/brains/DifferentialCPG.cpp 
+    (std::random_shuffle(one_dimension.begin(), one_dimension.end() );) to 
+
     ```bash
-    ln -s /Library/Developer/CommandLineTools/SDKs/MacOSX11.1.sdk/ /Library/Developer/CommandLineTools/SDKs/MacOSX11.0.sdk
+    std::random_device rd;
+    std::mt19937 g(rd());
+    std::shuffle(one_dimension.begin(), one_dimension.end(), g);
     ```
 
 5. Test if the installation was successful. You can do this in two ways.
