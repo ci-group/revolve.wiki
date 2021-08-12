@@ -7,7 +7,7 @@ Test this out with checking out `git checkout tutorial` and you can find the tut
 
 ## Step 1: Writing the script
 Presuming you are writing within Revolve project
-1. Withing the project root create an empty file `tutorial1.py`.
+1. Within the project root create an empty file `tutorial1.py`.
 2. Make sure it is executable:
     ```bash
     sudo chmod +x tutorial1.py
