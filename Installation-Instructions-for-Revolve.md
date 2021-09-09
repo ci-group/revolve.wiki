@@ -167,6 +167,7 @@ For pkg-config to find libffi you may need to set:
     - cd ../../../../..
     - cd .venv/lib64/python*/site-packages/multineat
     - ln -s <abspath_from_earlier>/_multineat.so _multineat.so
+
     The `_multineat` library was installed in the wrong directory, so you just made a symbolic link from the correct directory to the library file.
 4. Verify the build
     ```bash
