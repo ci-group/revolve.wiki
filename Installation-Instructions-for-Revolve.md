@@ -135,6 +135,8 @@ For pkg-config to find libffi you may need to set:
     export LIBRARY_PATH=${LIBRARY_PATH}:/usr/local/opt/tbb@2020_u3/lib
     ```
 
+    **More for Mac***: This tutorial recommends installing gazebo11. Revolve is programmed for gazebo10, but with a small change you can use 11. In `revolve/gazebo/CMakeLists.txt` search for `find_package(gazebo 10)` and change 10 to 11. There should be two occurences in the file. After this everything should work fine.
+
     **Note**: pkg-config errors during `cmake` can be caused by a wrong search path for the required `*.pc` file(s). To check the default search path use the following command: `pkg-config --variable pc_path pkg-config`. To change the current search path use: `export PKG_CONFIG_PATH=<directory_of_*.pc_file(s)>`
 
 3. Create a Python virtual environment:
