@@ -128,6 +128,13 @@ For pkg-config to find libffi you may need to set:
     cmake .. -DCMAKE_BUILD_TYPE="Release"
     make -j4
     ```
+    **For Mac**: There is a known issue in gazebo11. [https://github.com/osrf/homebrew-simulation/issues/1486](https://github.com/osrf/homebrew-simulation/issues/1486). Before building, set the following:
+    ```
+    export CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/usr/local/opt/tbb@2020_u3
+    export CPATH=${CPATH}:/usr/local/opt/tbb@2020_u3/include
+    export LIBRARY_PATH=${LIBRARY_PATH}:/usr/local/opt/tbb@2020_u3/lib
+    ```
+
     **Note**: pkg-config errors during `cmake` can be caused by a wrong search path for the required `*.pc` file(s). To check the default search path use the following command: `pkg-config --variable pc_path pkg-config`. To change the current search path use: `export PKG_CONFIG_PATH=<directory_of_*.pc_file(s)>`
 
 3. Create a Python virtual environment:
