@@ -159,6 +159,15 @@ For pkg-config to find libffi you may need to set:
     sudo apt-get install pkg-config
     sudo apt-get install libcairo2-dev
     ```
+
+    If at the next steps `multineat` cannot be found by python, the following steps *might* solve your problem:
+    - cd .venv/lib/python*/site-packages/multineat
+    - `pwd`
+    - note absolute path and use it in the next step
+    - cd ../../../../..
+    - cd .venv/lib64/python*/site-packages/multineat
+    - ln -s <abspath_from_earlier>/_multineat.so _multineat.so
+    The `_multineat` library was installed in the wrong directory, so you just made a symbolic link from the correct directory to the library file.
 4. Verify the build
     ```bash
     (.venv) ./revolve.py
