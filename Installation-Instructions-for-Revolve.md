@@ -90,7 +90,9 @@ Other OS specific instructions can be found below:
                  sdformat6           \
                  eigen               \
                  yaml-cpp            \
-                 boost-python3
+                 boost-python3       \
+                 opencv              \
+                 libpqxx
     ```
 
 1. Install `virtualenv`:
