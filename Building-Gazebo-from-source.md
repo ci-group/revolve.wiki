@@ -248,6 +248,13 @@ In a clean Mac OS X installation you can install pre-compiled versions of all de
     The result of this command should be:
     ![](images/gazebo9-start.png?raw=true)
 
+# Issues
+
+This is a collection of known issues and solutions
+
+1. QWT was recently updated and the API changed, causing gazebo not to compile correctly any more. If you have problems compiling gazebo, something related to Plot files QWT functions, applying this patch should fix the issue.
+https://gist.github.com/portaloffreedom/0540f68adfc82bd3a21f559c4e94f215
+
 ---
 *See next: [Installation instructions for Revolve][revolve-linux-instructions]*
 
